@@ -3,11 +3,13 @@ from pydantic import BaseModel
 from sentence_transformers import SentenceTransformer
 from database import get_collection
 import google.generativeai as genai
+import os
+from dotenv import load_dotenv
 
 router = APIRouter()
 model = SentenceTransformer('all-MiniLM-L6-v2')
 
-API_KEY = "AIzaSyCw_qmNsqhokcP1C5nGjIqmVw31FryvkSE"
+API_KEY = os.getenv("GEMINI_API_KEY")
 
 genai.configure(api_key=API_KEY)
 gemini = genai.GenerativeModel('gemini-1.5-flash-latest')
